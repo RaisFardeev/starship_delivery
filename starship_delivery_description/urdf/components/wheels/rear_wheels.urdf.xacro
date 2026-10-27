@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:property name="bogie_wheel_dx" value="0.1"/>
+
+  <xacro:macro name="rear_wheels" params="prefix parent *origin">
+
+    <link name="${prefix}_bogie_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.2"/>
+        <inertia ixx="0.0005" ixy="0.0" ixz="0.0"
+                 iyy="0.0005" iyz="0.0"
+                 izz="0.0005"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}_bogie_joint" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${prefix}_bogie_link"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-0.35" upper="0.35" effort="50.0" velocity="2.0"/>
+      <dynamics damping="0.5" friction="0.0"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <xacro:wheel prefix="${prefix}_middle" parent="${prefix}_bogie_link">
+      <origin xyz="${-bogie_wheel_dx} 0 0" rpy="0 0 0"/>
+    </xacro:wheel>
+
+    <xacro:wheel prefix="${prefix}_back" parent="${prefix}_bogie_link">
+      <origin xyz="${bogie_wheel_dx} 0 0" rpy="0 0 0"/>
+    </xacro:wheel>
+
+  </xacro:macro>
+</robot>
