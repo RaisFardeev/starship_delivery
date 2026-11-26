@@ -44,13 +44,13 @@ def generate_launch_description():
 
     declare_x_cmd = DeclareLaunchArgument(
         name="x",
-        default_value="0.0",
+        default_value="2.0",
         description="Robot X axis"
     )
 
     declare_y_cmd = DeclareLaunchArgument(
         name="y",
-        default_value="0.0",
+        default_value="2.0",
         description="Robot Y axis"
     )
 

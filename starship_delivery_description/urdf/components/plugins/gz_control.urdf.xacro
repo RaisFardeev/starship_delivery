@@ -9,8 +9,8 @@
 
 				<ros>
 					<namespace>${namespace}</namespace>
-					<remapping>tf:=${namespace}/tf</remapping>
-					<remapping>tf_static:=${namespace}/tf_static</remapping>
+					<remapping>/tf:=/${namespace}/tf</remapping>
+					<remapping>/tf_static:=/${namespace}/tf_static</remapping>
 				</ros>
 			</plugin>
 		</gazebo>
